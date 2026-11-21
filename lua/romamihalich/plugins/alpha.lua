@@ -1,5 +1,5 @@
 return {
-    'goolord/alpha-nvim',
+    'romamihalich/alpha-nvim',
     config = function()
         local startify = require "alpha.themes.startify"
 

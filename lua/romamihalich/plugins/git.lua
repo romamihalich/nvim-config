@@ -1,6 +1,6 @@
 return {
     {
-        'tpope/vim-fugitive',
+        'romamihalich/vim-fugitive',
         config = function()
             vim.keymap.set("n", "<leader>gq", function() vim.cmd.G("difftool") end, { desc = "Set quickfix list with hunks" })
         end
