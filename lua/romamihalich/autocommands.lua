@@ -25,7 +25,7 @@ vim.api.nvim_create_autocmd("BufWritePost", {
 vim.api.nvim_create_autocmd('TextYankPost', {
     group = group,
     callback = function()
-        vim.hl.on_yank()
+        vim.hl.hl_op()
     end
 })
 

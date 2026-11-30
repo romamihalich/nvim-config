@@ -33,3 +33,15 @@ end, { desc = "Copy location" })
 -- for herdr
 vim.keymap.set("n", "<C-BS>", "<C-w>h")
 vim.keymap.set("n", "<C-CR>", "<C-w>j")
+
+vim.keymap.set("n", "<Esc>", function()
+  local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  local has_cursors = #vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, { limit = 1 }) > 0
+
+  if has_cursors then
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1) -- clears cursors & saves for gQ
+  else
+    vim.cmd("nohlsearch")
+    vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "n", false)
+  end
+end, { desc = "Clear multicursors or search highlight" })
