@@ -2,7 +2,6 @@ vim.keymap.set("", "<Space>", "<Nop>")
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
-vim.keymap.set("n", "Y", "y$")
 vim.keymap.set("n", "<C-h>", "<c-w>h")
 vim.keymap.set("n", "<C-l>", "<c-w>l")
 vim.keymap.set("n", "<C-j>", "<c-w>j")
