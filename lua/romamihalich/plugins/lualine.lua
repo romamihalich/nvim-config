@@ -14,14 +14,13 @@ return {
                 })
             end,
         },
-        "bwpge/lualine-pretty-path",
+        { "romamihalich/lualine-pretty-path" },
     },
     config = function()
         -- modify oil provider
-        local path_sep = package.config:sub(1, 1)
         require("lualine-pretty-path.providers.oil").format_path = function()
-            local oil_path = require("oil").get_current_dir() .. "dummy_value"
-            local cwd = vim.uv.cwd() .. path_sep
+            local oil_path = vim.fs.normalize(require("oil").get_current_dir() .. "dummy_value")
+            local cwd = vim.fs.normalize(vim.uv.cwd() .. "/")
             if vim.startswith(oil_path, cwd) then
                 oil_path = oil_path:sub(#cwd + 1)
             end
