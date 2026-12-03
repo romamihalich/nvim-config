@@ -32,9 +32,10 @@ return {
             -- symbols = {
             --     modified = "[+]"
             -- },
-            -- highlights = {
-            --     modified = { bold = true },
-            -- },
+            highlights = {
+                modified = { bold = true },
+                filename = "",
+            },
             directories = {
                 shorten = false,
             },
